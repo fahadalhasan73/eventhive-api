@@ -2,7 +2,7 @@
 
 A modular, role-based **REST API** for creating and discovering events, reserving tickets, managing seat availability, and cancelling bookings. Built with **Node.js, TypeScript, Express 5, and PostgreSQL**, deployed on **Vercel**, with the database hosted on **Neon**.
 
-> **Project type:** Backend REST API (no frontend included)  
+> **Project type:** Backend REST API 
 > **Assignment:** Programming Hero — Level 2, Batch 8, Assignment 2 (EventHive)  
 > **Maintainer:** [@fahadalhasan73](https://github.com/fahadalhasan73)
 
@@ -15,7 +15,7 @@ A modular, role-based **REST API** for creating and discovering events, reservin
 | Browse events | https://eventhive-api-six.vercel.app/api/v1/events |
 | Source code | https://github.com/fahadalhasan73/eventhive-api |
 | Assignment specification | https://github.com/Apollo-Level2-Web-Dev/B8A2 |
-| Technical interview video | **TODO: Add public Google Drive or unlisted YouTube video URL** |
+| Technical interview video | https://drive.google.com/drive/folders/1P_ONzBBhwf_mUZByhzQ6sFd6jPFMeLez?usp=sharing |
 
 ## Table of Contents
 
@@ -309,8 +309,6 @@ For Bash/macOS/Linux:
 cp .env.example .env
 ```
 
-If your checkout contains an example file named `env.example` (without the leading dot), rename it to `.env.example` first, or copy from that existing filename instead.
-
 ### 4. Prepare the database
 
 Create a PostgreSQL database in Neon (or use your own PostgreSQL instance). Run [`sql/schema.sql`](sql/schema.sql) once on an empty database. Put the connection string into `DATABASE_URL` in your local `.env`.
@@ -381,8 +379,6 @@ To generate a strong secret locally:
 ```bash
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
-
-Never commit your actual `.env`, database credentials, or signing secret to GitHub. The public `.env.example` should contain **placeholders only**. Vercel environment variables are configured separately in the Vercel project settings.
 
 ## API Authentication and Permissions
 
@@ -886,19 +882,6 @@ Actual validation messages depend on the input and Zod schema.
 
 The Express backend is deployed on **Vercel** from the GitHub `main` branch. The application uses a separate **Neon PostgreSQL** database, which is reached over the database connection string stored in Vercel's environment settings.
 
-### Deploy your own copy to Vercel
-
-1. Push the project to a GitHub repository.
-2. Open the Vercel dashboard and select **Add New → Project**.
-3. Import the GitHub repository.
-4. Set the project root directory to `./` and select the **Express** application preset.
-5. Keep the default build/output settings unless a deployment error explicitly requires a change.
-6. Add `DATABASE_URL`, `JWT_SECRET`, and `JWT_EXPIRES_IN` in **Project → Settings → Environment Variables**.
-7. Deploy the application, then visit its assigned URL.
-8. Test `GET /`, `GET /api/v1/events`, and `POST /api/v1/auth/login` to verify the server, database, and authentication.
-
-**Important:** `.env` remains local and is not uploaded to GitHub. Vercel injects the production environment variables into its runtime independently. Changing production environment variables may require a new deployment to take effect.
-
 ## Testing and Verification
 
 ### Postman production integration tests
@@ -931,48 +914,17 @@ These results were obtained from a **sequential Postman production test run**. T
 5. **Cancellations:** ownership, status conflicts, seat restoration, booking history.
 6. **Cleanup and edge cases:** delete restrictions, past-event bookings, missing resources.
 
-### Manual verification with Postman
 
-Create an environment variable:
-
-```text
-baseUrl = https://eventhive-api-six.vercel.app
-```
-
-Then test these requests in sequence:
-
-```text
-GET    {{baseUrl}}/
-GET    {{baseUrl}}/api/v1/events
-POST   {{baseUrl}}/api/v1/auth/signup
-POST   {{baseUrl}}/api/v1/auth/login
-POST   {{baseUrl}}/api/v1/events
-GET    {{baseUrl}}/api/v1/events/:id
-PATCH  {{baseUrl}}/api/v1/events/:id
-POST   {{baseUrl}}/api/v1/bookings
-GET    {{baseUrl}}/api/v1/bookings
-PATCH  {{baseUrl}}/api/v1/bookings/:id/cancel
-DELETE {{baseUrl}}/api/v1/events/:id
-```
-
-Use a valid organizer JWT to create an event; use a different authenticated user to book its tickets; then cancel before deleting the event.
-
-> **Testing limitation:** These 63 requests were sequential. The results do not constitute a dedicated simultaneous-booking stress test or a high-load benchmark. The code uses transactions and row locks, but concurrency/load testing should be evaluated separately for production scaling.
-
-> **Database caution:** Integration tests write real rows to Neon. Temporary users may remain even when test events and bookings are cleaned up.
 
 ## Technical Interview
 
-The assignment requires an interview video answering **any two prescribed theory questions**, each in approximately 2–4 minutes.
 
 The selected topics for this project are:
 
 1. **JWT Authentication Flow:** How EventHive issues a signed JWT after login and verifies it in Express middleware to authenticate later requests without maintaining server-side login sessions.
 2. **Role-Based Authorization (RBAC):** How `authMiddleware`, `authorizeRoles("organizer")`, and service-level event ownership checks restrict protected operations.
 
-**Video URL:** **TODO — Paste your public interview video link here.**
-
-> The link should be publicly viewable (e.g., Google Drive with "Anyone with the link" access or an unlisted YouTube video), following the assignment instructions.
+**Video URL:** https://drive.google.com/drive/folders/1P_ONzBBhwf_mUZByhzQ6sFd6jPFMeLez?usp=sharing
 
 ## Useful Commands
 
