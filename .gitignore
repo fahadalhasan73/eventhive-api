@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Compiled TypeScript
+dist/
+
+# Environment credentials
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
